@@ -90,7 +90,7 @@ A note that starts with a dash goes after --: ${NAME} handoff -- "- login works"
 
 Example: ${NAME} handoff "login works; the logout test still fails" | pbcopy
 `,
-  watch: `Usage: ${NAME} watch [--interval <s>] [options]
+  watch: `Usage: ${NAME} watch [--interval <s>] [--pool <id>] [options]
 
 A live panel with bars, resets and the route. Countdowns tick every second.
 Press r to refresh and restart the interval. It is ignored during a refresh
@@ -101,6 +101,7 @@ Options
   --interval <s>       5s to 3600s (also 30s, 2m); default 60s
   --type <code|review|research|bulk|image>   route shown (default: code)
   --complexity <complex|normal>              route shown (default: normal)
+  --pool <id>          show only this pool; the route still uses all pools
 ${DATA}
 
 Example: ${NAME} watch --demo

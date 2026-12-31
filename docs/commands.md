@@ -214,6 +214,7 @@ and whether a merge or rebase is in progress are not included.
 pgs watch --demo               # live panel on sample data
 pgs watch                      # your pools, refreshed every 60s
 pgs watch --interval 30s       # 5s to 3600s; 2m works too
+pgs watch --pool codex         # bars for one pool; route uses all pools
 ```
 
 A live panel with bars, reset countdowns and the pool `plan` would pick for
