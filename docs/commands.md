@@ -215,11 +215,22 @@ pgs watch --demo               # live panel on sample data
 pgs watch                      # your pools, refreshed every 60s
 pgs watch --interval 30s       # 5s to 3600s; 2m works too
 pgs watch --pool codex         # bars for one pool; route uses all pools
+pgs watch --bell               # ring once per change
 ```
 
 A live panel with bars, reset countdowns and the pool `plan` would pick for
 `--type` / `--complexity` (the reserve only when `allowReserve` is set in
 the config, and pay as you go only when `allowPayg` is).
+
+The last three window resets and badge changes appear below the panel with
+the time of the fetch, newest first. A window resets when usage returns to
+zero or its deadline passes and the next reading shows a new deadline.
+A failed refresh leaves the last successful fetch in place. If one probe fails,
+its next reading is compared with its last successful one. Other pools keep
+updating. An older cached reading can appear on the panel
+but won't trigger alerts or replace a newer reading for the next comparison.
+Use `--bell` to ring once per change. With `--pool`, the reset/badge lines and the bell cover only the selected pool.
+The first frame and countdown redraws are always silent.
 
 Press `r` to refresh now. The next interval starts when the refresh finishes.
 While a refresh is running and for 5 seconds after it finishes, `r` does
@@ -255,6 +266,13 @@ does not edit your settings — add it to `~/.claude/settings.json` yourself:
 pgs mcp                        # stdio MCP server, started by your agent
 pgs mcp --demo                 # the same tools on sample data
 ```
+
+During `initialize`, `pgs mcp` accepts `2024-11-05`, `2025-06-18` and
+`2025-11-25`. When a client requests `2025-03-26`, the server offers
+`2024-11-05` so clients from that release can still connect. The March
+revision requires servers to accept JSON-RPC batches, and this server
+accepts only individual JSON-RPC objects. For any other unsupported version
+it offers `2025-11-25`.
 
 Three read-only tools for any MCP client: `pgs_budget`, `pgs_plan` and
 `pgs_pools`. No task is executed through them, and task text and command

@@ -9,11 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `pgs mcp` negotiates the protocol version with the client. It now supports
+  `2025-06-18` and `2025-11-25` alongside `2024-11-05`.
+
 - MCP clients can now see a short title and a read-only hint for each of the
   three tools in `tools/list`.
 - The three MCP tools share a provider reading for 30 seconds, so a plan
   requested just after a budget check needs no second round of probes.
 
+- `pgs watch` shows the last three window resets and badge changes with the
+  time. Add `--bell` to ring once per change.
 - `pgs completion bash|zsh|fish` prints tab completions for both `pgs` and
   `poolguyswag`.
 - In `pgs watch`, press `r` to refresh immediately and restart the interval.
@@ -21,7 +26,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   previous month's reading is never used for a new grant.
 - `pgs budget --pool <id>` shows one pool in the table, JSON or ACP snapshot.
 - `pgs watch --pool <id>` shows the bars of one pool only; the route line
-  still considers all pools.
+  still considers all pools, and reset/badge lines and `--bell` cover only
+  the selected pool.
 - The README shows the npm downloads of the last month, as a badge.
 - The contributing guide says how to take an open task and how to work with a
   coding agent, and there is a template for pull requests.
