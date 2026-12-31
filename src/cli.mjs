@@ -20,6 +20,7 @@ import { execute } from './exec.mjs';
 import { HandoffError, readWork, renderHandoff, withHandoff } from './handoff.mjs';
 import { helpFor } from './help.mjs';
 import { runMcpServer } from './mcp.mjs';
+import { onlyPool } from './only-pool.mjs';
 import { COMPLEXITIES, STATUSES, TASK_TYPES, toIso, withStatus } from './model.mjs';
 import { collectPools } from './probes/index.mjs';
 import { historyFile, trackPace } from './history.mjs';
@@ -114,11 +115,6 @@ async function loadPools(flags, ctx, extraDeps = {}) {
   return { config, pools, now, demo, path, origin };
 }
 
-function onlyPool(allPools, poolId, command) {
-  const pools = poolId ? allPools.filter((pool) => pool.id === poolId) : allPools;
-  if (poolId && pools.length === 0) throw new UsageError(`unknown pool ${shownValue(poolId)} (known pools: ${allPools.map((pool) => safeText(pool.id)).join(', ') || 'none'})`, command);
-  return pools;
-}
 async function budget(flags, _positionals, ctx) {
   if (flags.json && flags.acp) throw new UsageError('choose one of --json or --acp', 'budget');
   if (flags.jsonrpc && !flags.acp) throw new UsageError('--jsonrpc only applies together with --acp', 'budget');
