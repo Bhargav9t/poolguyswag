@@ -266,6 +266,13 @@ pgs mcp                        # stdio MCP server, started by your agent
 pgs mcp --demo                 # the same tools on sample data
 ```
 
+During `initialize`, `pgs mcp` accepts `2024-11-05`, `2025-06-18` and
+`2025-11-25`. When a client requests `2025-03-26`, the server offers
+`2024-11-05` so clients from that release can still connect. The March
+revision requires servers to accept JSON-RPC batches, and this server
+accepts only individual JSON-RPC objects. For any other unsupported version
+it offers `2025-11-25`.
+
 Three read-only tools for any MCP client: `pgs_budget`, `pgs_plan` and
 `pgs_pools`. No task is executed through them, and task text and command
 arguments are left out of the answers. Like `budget`, they keep quota readings in
